@@ -1,0 +1,31 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments & uv cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.uv/
+*.egg-info/
+dist/
+build/
+
+# IDE & OS clutter
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs & local data exports
+*.log
+data/
+*.csv
+*.parquet
+
+# Optional: uncomment if you don't want a heavy MP4 in git
+# assets/*.mp4
