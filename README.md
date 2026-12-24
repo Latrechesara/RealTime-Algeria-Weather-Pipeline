@@ -9,7 +9,7 @@
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 OpenWeather API
@@ -36,7 +36,7 @@ OpenWeather API
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 realtime_weather/
@@ -58,7 +58,7 @@ realtime_weather/
 
 ---
 
-## ✨ Dashboard Features (`src/app.py`)
+##  Dashboard Features (`src/app.py`)
 
 * **Interactive Algeria Telemetry Map** (`carto-darkmatter`): Displays live temperature markers sized by humidity across 8 Algerian cities:
   * Algiers, Oran, Constantine, Annaba, Sétif, Ouargla, Ghardaïa, and Tamanghasset.
@@ -70,14 +70,14 @@ realtime_weather/
 
 ---
 
-## ⚙️ Prerequisites
+##  Prerequisites
 
 * [Docker](https://www.docker.com/) & Docker Compose v2+
 * An [OpenWeather API Key](https://openweathermap.org/api)
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### 1. Configure Environment Variables
 
@@ -113,7 +113,7 @@ http://localhost:8050/
 
 ---
 
-## 🔍 Verification & Useful Commands
+##  Verification & Useful Commands
 
 ### Check ClickHouse Schema & Row Count
 
@@ -144,7 +144,7 @@ docker logs --tail 40 weather_clickhouse
 
 ---
 
-## 💾 Persistence & Volume Management
+##  Persistence & Volume Management
 
 * **Normal restarts** (`docker compose restart` or `docker compose up -d`): Your `clickhouse_data` volume is preserved, so you do **not** need to re-run any table or view initialization.
 * **Fresh schema reset** (`docker compose down -v && docker compose up -d --build`): Wipes `clickhouse_data` and triggers ClickHouse to automatically re-run `clickhouse/init/01_init.sql` on startup.
