@@ -11,24 +11,8 @@
 
 ##  Architecture
 
-```
-OpenWeather API
-      │
-      ▼
-[ weather_producer ]  (Python + uv, src/producer.py)
-      │  JSONEachRow -> topic: weather_metrics
-      ▼
-[ weather_kafka ]     (Confluent Kafka 7.6.0 KRaft, :9092 / :29092)
-      │
-      ▼
-[ weather_clickhouse ] (ClickHouse 24.8, :8123 / :9000)
-   ├── weather_analytics.weather_metrics_kafka  (ENGINE = Kafka)
-   ├── weather_analytics.weather_metrics_mv     (MATERIALIZED VIEW)
-   └── weather_analytics.weather_metrics        (ENGINE = MergeTree)
-      │
-      ▼
-[ weather_dashboard ] (Dash + Plotly + Bootstrap, :8050)
-```
+<img width="1344" height="756" alt="Gemini_Generated_Image" src="https://github.com/user-attachments/assets/c315ce44-89ce-47df-be53-095630dd8a4d" />
+
 
 * **Ingestion Method:** Native ClickHouse Kafka Engine + Materialized View (no separate Python consumer script required).
 * **Schema Automation:** `clickhouse/init/01_init.sql` is mounted to `/docker-entrypoint-initdb.d` and automatically initializes the database, tables, and materialized view on a fresh `clickhouse_data` volume.
